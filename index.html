@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(120deg,#ff9ec4,#ffc0cb);
+color:white;
+}
+
+/* intro screen */
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+/* main page */
+
+#main{
+display:none;
+padding:20px;
+}
+
+/* buttons */
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+}
+
+/* typing message */
+
+#secret{
+font-size:26px;
+margin:20px;
+}
+
+/* photo gallery */
+
+.gallery img{
+width:200px;
+border-radius:15px;
+margin:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* secret messages */
+
+.messages{
+display:none;
+font-size:20px;
+margin:10px;
+}
+
+/* cake */
+
+#cake{
+font-size:100px;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* fireworks */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+
+0%{
+transform:scale(1);
+opacity:1;
+}
+
+100%{
+transform:scale(15);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- intro screen -->
+
+<div id="intro">
+
+<h1>HAPPY BIRTHDAY🎁 I Have a Birthday Surprise</h1>
+
+<button onclick="startSurprise()">Open Your Surprise</button>
+
+</div>
+
+<!-- main birthday page -->
+
+<div id="main">
+
+<h1>🎉 Happy Birthday Da Alagan 🎉</h1>
+```html
+<h2>🎵 Birthday Song</h2>
+
+<iframe style="border-radius"
+style="border-radius:12px" src="https://open.spotify.com/embed/track/49kvR4GkxBfMLSqR7HNMu7?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>"
+width="300"
+height="80"
+frameBorder="0"
+allowfullscreen=""
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+<div id="message"></div>
+
+<h2>📸 Our Memories</h2>
+
+<div class="gallery">
+
+<img src="https://instasize.com/p/89c5bdc4e21d7d172e4946ffe707fcc87d3ab22d8075b763edb2c1bdd51f76b9.jpg">
+<img src="https://instasize.com/p/53eb4269c8f3710e7a7146a4eb7db19c51d45f8179cbab22968ef339ae5cdc34.jpg">
+<img src="https://instasize.com/p/633e65405d720479e90fdf6c18b95dec704ae743c97189c33883fda4ee657e1a.jpg">
+
+</div>
+
+
+<h2>💌 Special Messages</h2>
+
+<button onclick="showMsg(1)">Message 1</button>
+<button onclick="showMsg(2)">Message 2</button>
+<button onclick="showMsg(3)">Final Surprise</button>
+
+<div id="msg1" class="secret">✨ You make every day brighter!</div>
+<div id="msg2" class="secret">💖 Wishing you happiness and success always!</div>
+<div id="msg3" class="secret">🎂 This day is all about YOU. Enjoy it!</div>
+
+
+<h2>🎂 Cut the Birthday Cake</h2>
+
+<div id="cake" onclick="cutCake()">🎂</div>
+
+<p id="cakeMsg"></p>
+
+</div>
+
+<!-- birthday song -->
+
+<audio id="music">
+<source src="" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* start surprise */
+
+function startSurprise(){
+
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+
+document.getElementById("music").play();
+
+typeMessage();
+
+fireworksLoop();
+
+}
+
+/* typing message */
+
+let text="Wishing you a day filled with love, joy, and happiness. Happy Birthday! 🎉";
+
+let i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeMessage,60);
+
+}
+
+}
+
+/* special messages */
+
+function showMsg(n){
+
+document.getElementById("msg"+n).style.display="block";
+
+}
+
+/* cake cutting */
+
+function cutCake(){
+
+document.getElementById("cake").innerHTML="🍰";
+
+document.getElementById("cakeMsg").innerHTML="🎉 Cake Cut! Happy Birthday! 🎉";
+
+}
+
+/* fireworks */
+
+function createFirework(){
+
+let fire=document.createElement("div");
+
+fire.className="firework";
+
+fire.style.left=Math.random()*100+"vw";
+
+fire.style.top=Math.random()*100+"vh";
+
+fire.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+document.body.appendChild(fire);
+
+setTimeout(()=>{
+
+fire.remove();
+
+},1000);
+
+}
+
+function fireworksLoop(){
+
+setInterval(createFirework,400);
+
+}
+
+</script>
+
+</body>
+</html>
+
